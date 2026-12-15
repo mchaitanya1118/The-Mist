@@ -14,6 +14,8 @@ export function PoolFeatureSection({ onDiscoverPool }: PoolFeatureSectionProps) 
         src="/images/pool-infinity-view.jpg"
         alt="Infinity pool overlooking misty Kerala hills"
         className="pool-banner__img"
+        loading="lazy"
+        decoding="async"
       />
       <div className="pool-banner__gradient" aria-hidden="true" />
 

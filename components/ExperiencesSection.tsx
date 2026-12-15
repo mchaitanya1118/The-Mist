@@ -12,6 +12,7 @@ import {
 
 interface ExperiencesSectionProps {
   onSelectExperience: (exp: ExperienceItem) => void;
+  experiences?: ExperienceItem[];
 }
 
 function renderIcon(key: ExperienceItem['iconKey']) {
@@ -27,7 +28,10 @@ function renderIcon(key: ExperienceItem['iconKey']) {
   }
 }
 
-export function ExperiencesSection({ onSelectExperience }: ExperiencesSectionProps) {
+export function ExperiencesSection({
+  onSelectExperience,
+  experiences = EXPERIENCES,
+}: ExperiencesSectionProps) {
   return (
     <section className="experiences paper-texture" id="experiences">
       <div className="experiences__inner">
@@ -44,14 +48,14 @@ export function ExperiencesSection({ onSelectExperience }: ExperiencesSectionPro
         </div>
 
         <div className="experiences__grid">
-          {EXPERIENCES.map((exp) => (
+          {experiences.map((exp) => (
             <button
               type="button"
               key={exp.id}
               className="exp-card"
               onClick={() => onSelectExperience(exp)}
             >
-              <img src={exp.image} alt={exp.title} className="exp-card__img" />
+              <img src={exp.image} alt={exp.title} className="exp-card__img" loading="lazy" decoding="async" />
               <div className="exp-card__shade" aria-hidden="true" />
               <div className="exp-card__overlay">
                 <span className="exp-card__icon">{renderIcon(exp.iconKey)}</span>

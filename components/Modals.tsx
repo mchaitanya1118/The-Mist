@@ -6,7 +6,9 @@ import {
   EXPERIENCES,
   GALLERY_ITEMS,
   RESORT_PHONES,
+  type StayItem,
   type ExperienceItem,
+  type GalleryItem,
 } from '../lib/resort-data';
 import { ArrowLeftIcon, ArrowRightIcon, GoldBrushDivider } from './Icons';
 
@@ -22,6 +24,8 @@ interface BookingModalProps {
   onCheckInChange: (v: string) => void;
   onCheckOutChange: (v: string) => void;
   onGuestsChange: (v: string) => void;
+  stays?: StayItem[];
+  primaryPhone?: string;
 }
 
 export function BookingModal({
@@ -36,21 +40,48 @@ export function BookingModal({
   onCheckInChange,
   onCheckOutChange,
   onGuestsChange,
+  stays = STAYS,
+  primaryPhone = RESORT_PHONES.primary,
 }: BookingModalProps) {
   const [name, setName] = useState('');
   const [mobile, setMobile] = useState('');
+  const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   if (!open) return null;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!checkIn || !checkOut || checkOut <= checkIn) {
       setError('Please select a check-out date after your check-in date.');
       return;
     }
     setError('');
+    setSubmitting(true);
+
+    try {
+      await fetch('/api/reservations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          guestName: name,
+          mobile,
+          stayName: selectedStay,
+          checkIn,
+          checkOut,
+          guests,
+          notes,
+          status: 'pending',
+        }),
+      });
+    } catch {
+      // Continue to WhatsApp even if background save fails
+    } finally {
+      setSubmitting(false);
+    }
+
     const message = [
       'Hello The Mist, I would like to reserve a stay.',
       `Name: ${name}`,
@@ -59,10 +90,13 @@ export function BookingModal({
       `Check-in: ${checkIn}`,
       `Check-out: ${checkOut}`,
       `Guests: ${guests}`,
-    ].join('\n');
+      notes ? `Special Requests: ${notes}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
 
     window.open(
-      `https://wa.me/${RESORT_PHONES.primary}?text=${encodeURIComponent(message)}`,
+      `https://wa.me/${primaryPhone}?text=${encodeURIComponent(message)}`,
       '_blank',
       'noopener,noreferrer'
     );
@@ -109,7 +143,7 @@ export function BookingModal({
           <label className="modal-field">
             <span>Preferred Villa</span>
             <select value={selectedStay} onChange={(e) => onSelectStay(e.target.value)}>
-              {STAYS.map((s) => (
+              {stays.map((s) => (
                 <option key={s.id} value={s.name}>
                   {s.name} — ₹ {s.price} / night
                 </option>
@@ -151,15 +185,25 @@ export function BookingModal({
             </select>
           </label>
 
+          <label className="modal-field">
+            <span>Special Requests (Optional)</span>
+            <input
+              type="text"
+              placeholder="Anniversary setup, Jeep safari, early check-in..."
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+            />
+          </label>
+
           {error && <p className="modal-error">{error}</p>}
           {submitted && (
             <p className="modal-success">
-              WhatsApp enquiry opened. Our Kerala reservations team will assist you shortly.
+              Reservation saved &amp; WhatsApp enquiry opened. Our reservations team will confirm shortly.
             </p>
           )}
 
-          <button type="submit" className="btn-gold btn-gold--full">
-            Continue on WhatsApp <ArrowRightIcon size={15} />
+          <button type="submit" className="btn-gold btn-gold--full" disabled={submitting}>
+            {submitting ? 'Saving Enquiry...' : 'Continue on WhatsApp'} <ArrowRightIcon size={15} />
           </button>
         </form>
       </div>
@@ -250,12 +294,18 @@ interface LightboxModalProps {
   index: number | null;
   onClose: () => void;
   onChangeIndex: (next: number) => void;
+  items?: GalleryItem[];
 }
 
-export function LightboxModal({ index, onClose, onChangeIndex }: LightboxModalProps) {
-  if (index === null) return null;
-  const item = GALLERY_ITEMS[index];
-  const total = GALLERY_ITEMS.length;
+export function LightboxModal({
+  index,
+  onClose,
+  onChangeIndex,
+  items = GALLERY_ITEMS,
+}: LightboxModalProps) {
+  if (index === null || !items[index]) return null;
+  const item = items[index];
+  const total = items.length;
 
   return (
     <div className="lightbox-overlay" onClick={onClose} role="dialog" aria-modal="true">

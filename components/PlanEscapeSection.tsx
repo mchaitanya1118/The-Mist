@@ -2,13 +2,29 @@
 
 import React from 'react';
 import { GoldLeafEmblem, ArrowRightIcon, BrandLogo } from './Icons';
-import { RESORT_PHONES, RESORT_DESTINATIONS, STAYS } from '../lib/resort-data';
+import { RESORT_PHONES, RESORT_DESTINATIONS, STAYS, type StayItem } from '../lib/resort-data';
 
 interface PlanEscapeSectionProps {
   onBookNow: (stayName?: string) => void;
+  stays?: StayItem[];
+  primaryPhone?: string;
+  primaryPhoneDisplay?: string;
+  secondaryPhone?: string;
+  secondaryPhoneDisplay?: string;
+  locationText?: string;
+  destinations?: string[];
 }
 
-export function PlanEscapeSection({ onBookNow }: PlanEscapeSectionProps) {
+export function PlanEscapeSection({
+  onBookNow,
+  stays = STAYS,
+  primaryPhone = RESORT_PHONES.primary,
+  primaryPhoneDisplay = RESORT_PHONES.primaryDisplay,
+  secondaryPhone = RESORT_PHONES.secondary,
+  secondaryPhoneDisplay = RESORT_PHONES.secondaryDisplay,
+  locationText = 'Vagamon · Idukki · Kerala, India',
+  destinations = RESORT_DESTINATIONS,
+}: PlanEscapeSectionProps) {
   return (
     <>
       <section className="escape-cta" id="escape">
@@ -53,7 +69,7 @@ export function PlanEscapeSection({ onBookNow }: PlanEscapeSectionProps) {
 
           <div className="site-footer__col">
             <h4>Accommodations</h4>
-            {STAYS.map((stay) => (
+            {stays.map((stay) => (
               <button
                 key={stay.id}
                 type="button"
@@ -67,10 +83,10 @@ export function PlanEscapeSection({ onBookNow }: PlanEscapeSectionProps) {
 
           <div className="site-footer__col">
             <h4>Reservations</h4>
-            <a href={`tel:+${RESORT_PHONES.primary}`}>{RESORT_PHONES.primaryDisplay}</a>
-            <a href={`tel:+${RESORT_PHONES.secondary}`}>{RESORT_PHONES.secondaryDisplay}</a>
+            <a href={`tel:+${primaryPhone}`}>{primaryPhoneDisplay}</a>
+            <a href={`tel:+${secondaryPhone}`}>{secondaryPhoneDisplay}</a>
             <a
-              href={`https://wa.me/${RESORT_PHONES.primary}?text=${encodeURIComponent(
+              href={`https://wa.me/${primaryPhone}?text=${encodeURIComponent(
                 'Hello The Mist, I would like to enquire about a stay.'
               )}`}
               target="_blank"
@@ -79,14 +95,14 @@ export function PlanEscapeSection({ onBookNow }: PlanEscapeSectionProps) {
             >
               WhatsApp Concierge <ArrowRightIcon size={12} />
             </a>
-            <span className="site-footer__location">Vagamon · Idukki · Kerala, India</span>
+            <span className="site-footer__location">{locationText}</span>
           </div>
         </div>
 
         <div className="site-footer__destinations">
           <span className="site-footer__dest-label">Resorts Available In</span>
           <p className="site-footer__dest-list">
-            {RESORT_DESTINATIONS.join('  ·  ')}
+            {destinations.join('  ·  ')}
           </p>
         </div>
 
@@ -96,6 +112,8 @@ export function PlanEscapeSection({ onBookNow }: PlanEscapeSectionProps) {
             <a href="#home">Privacy Policy</a>
             <span>·</span>
             <a href="#home">Terms &amp; Conditions</a>
+            <span>·</span>
+            <a href="/admin">Admin</a>
           </div>
         </div>
       </footer>

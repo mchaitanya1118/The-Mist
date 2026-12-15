@@ -1,14 +1,15 @@
 'use client';
 
 import React from 'react';
-import { STAYS } from '../lib/resort-data';
+import { STAYS, type StayItem } from '../lib/resort-data';
 import { ArrowRightIcon } from './Icons';
 
 interface StaysSectionProps {
   onSelectStay: (stayName: string) => void;
+  stays?: StayItem[];
 }
 
-export function StaysSection({ onSelectStay }: StaysSectionProps) {
+export function StaysSection({ onSelectStay, stays = STAYS }: StaysSectionProps) {
   return (
     <section className="stays" id="stays">
       <div className="stays__bg-glow" aria-hidden="true" />
@@ -25,7 +26,7 @@ export function StaysSection({ onSelectStay }: StaysSectionProps) {
           <button
             type="button"
             className="btn-outline-light"
-            onClick={() => onSelectStay(STAYS[0].name)}
+            onClick={() => onSelectStay(stays[0]?.name || 'Eagle Eye Nest')}
           >
             View All Villas <ArrowRightIcon size={14} />
           </button>
@@ -38,13 +39,15 @@ export function StaysSection({ onSelectStay }: StaysSectionProps) {
               src="/images/stays-nest-villa-cutout.png?v=2"
               alt="Eagle Eye Nest elevated thatched villa"
               className="stays__villa-img"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
 
         {/* Right Interactive Villa List */}
         <div className="stays__list" role="list">
-          {STAYS.map((stay) => (
+          {stays.map((stay) => (
             <div
               key={stay.id}
               role="listitem"
@@ -52,7 +55,7 @@ export function StaysSection({ onSelectStay }: StaysSectionProps) {
               onClick={() => onSelectStay(stay.name)}
             >
               <div className="stay-card__thumb">
-                <img src={stay.image} alt={stay.name} />
+                <img src={stay.image} alt={stay.name} loading="lazy" decoding="async" />
               </div>
 
               <div className="stay-card__info">

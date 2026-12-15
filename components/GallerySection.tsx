@@ -6,11 +6,12 @@ import { GoldBrushDivider, ArrowLeftIcon, ArrowRightIcon } from './Icons';
 
 interface GallerySectionProps {
   onOpenLightbox: (index: number) => void;
+  items?: GalleryItem[];
 }
 
-export function GallerySection({ onOpenLightbox }: GallerySectionProps) {
+export function GallerySection({ onOpenLightbox, items = GALLERY_ITEMS }: GallerySectionProps) {
   const [startIndex, setStartIndex] = useState(0);
-  const total = GALLERY_ITEMS.length;
+  const total = items.length || 1;
 
   const handlePrev = () => {
     setStartIndex((prev) => (prev - 1 + total) % total);
@@ -20,11 +21,12 @@ export function GallerySection({ onOpenLightbox }: GallerySectionProps) {
     setStartIndex((prev) => (prev + 1) % total);
   };
 
+  const visibleCount = Math.min(4, items.length);
   const visibleItems: { item: GalleryItem; realIndex: number }[] = Array.from(
-    { length: 4 },
+    { length: visibleCount },
     (_, offset) => {
       const idx = (startIndex + offset) % total;
-      return { item: GALLERY_ITEMS[idx], realIndex: idx };
+      return { item: items[idx], realIndex: idx };
     }
   );
 
@@ -67,7 +69,7 @@ export function GallerySection({ onOpenLightbox }: GallerySectionProps) {
               onClick={() => onOpenLightbox(realIndex)}
               aria-label={`View ${item.caption}`}
             >
-              <img src={item.src} alt={item.alt} className="gallery__img" />
+              <img src={item.src} alt={item.alt} className="gallery__img" loading="lazy" decoding="async" />
               <span className="gallery__caption">{item.caption}</span>
             </button>
           ))}

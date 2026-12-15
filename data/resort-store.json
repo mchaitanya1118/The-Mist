@@ -1,0 +1,184 @@
+{
+  "settings": {
+    "heroEyebrow": "LUXURY • NATURE • TRANQUILITY",
+    "heroTitleLine1": "A Hidden Paradise",
+    "heroTitleLine2": "in Kerala’s Hills",
+    "heroSubtitle": "Stay above the tea gardens, wake up to misty mountains, and immerse in the calm beauty of nature.",
+    "welcomeMicroLabel": "WELCOME TO THE MIST",
+    "welcomeTitle": "THE MIST",
+    "welcomeCopy": "Experience a one-of-a-kind stay surrounded by lush tea gardens in Kerala’s hills, with spacious balconies offering breathtaking mountain and valley views. Featuring Balinese-inspired cottages, Jacuzzi glamps, and private pool villas for a serene, rejuvenating getaway.",
+    "primaryPhone": "916235655005",
+    "primaryPhoneDisplay": "+91 62356 55005",
+    "secondaryPhone": "916235955005",
+    "secondaryPhoneDisplay": "+91 62359 55005",
+    "locationText": "Vagamon · Idukki · Kerala, India",
+    "destinations": [
+      "Munnar",
+      "Wayanad",
+      "Ooty",
+      "Kodaikanal",
+      "Alappey",
+      "Kovalam",
+      "Varkala",
+      "Poovar",
+      "Athirapally",
+      "Kasaragod"
+    ]
+  },
+  "stays": [
+    {
+      "id": "eagle-eye-nest",
+      "name": "Eagle Eye Nest",
+      "subtitle": "Balinese-inspired nest · Breakfast included.",
+      "price": "22,000",
+      "rateNote": "Couples · Breakfast included",
+      "image": "/images/stays-nest-villa.jpg",
+      "heroImage": "/images/stays-nest-villa-cutout.png?v=2",
+      "highlights": [
+        "Spacious panoramic balcony",
+        "Balinese-inspired architecture",
+        "Complimentary breakfast"
+      ],
+      "available": true
+    },
+    {
+      "id": "luxury-glamps",
+      "name": "Luxury Glamps",
+      "subtitle": "Jacuzzi & dome glamps · Breakfast included.",
+      "price": "15,500",
+      "rateNote": "Couples · Breakfast included",
+      "image": "/images/stay-dome-villa.jpg",
+      "heroImage": "/images/stay-dome-villa.jpg",
+      "highlights": [
+        "Luxury geodesic & Jacuzzi glamps",
+        "Tea plantation views",
+        "Complimentary breakfast"
+      ],
+      "available": true
+    },
+    {
+      "id": "eagle-eye-nest-pool",
+      "name": "Eagle Eye Nest with Pool",
+      "subtitle": "Private pool villa · Breakfast included.",
+      "price": "27,000",
+      "rateNote": "Couples · Breakfast included",
+      "image": "/images/stay-pool-villa.jpg",
+      "heroImage": "/images/stay-pool-villa.jpg",
+      "highlights": [
+        "Private infinity plunge pool",
+        "Sweeping valley views",
+        "Complimentary breakfast"
+      ],
+      "available": true
+    }
+  ],
+  "experiences": [
+    {
+      "id": "tea-plantation-visits",
+      "title": "Tea Plantation Visits",
+      "description": "Wander through lush emerald tea gardens surrounding the retreat, learn traditional leaf-plucking, and take in the crisp highland air.",
+      "image": "/images/exp-tea-walks.jpg",
+      "iconKey": "tea"
+    },
+    {
+      "id": "private-dining",
+      "title": "Private Dining",
+      "description": "Enjoy complimentary morning breakfast and intimate candlelit mountain dinners overlooking the misty valleys of Vagamon and Idukki.",
+      "image": "/images/exp-private-dining.jpg",
+      "iconKey": "dining"
+    },
+    {
+      "id": "wellness-activities",
+      "title": "In-House Activities",
+      "description": "Unwind with rejuvenating wellness rituals, Jacuzzi relaxation, and curated in-house resort experiences crafted for couples.",
+      "image": "/images/exp-wellness-spa.jpg",
+      "iconKey": "spa"
+    },
+    {
+      "id": "jeep-safaris-trekking",
+      "title": "Jeep Safaris & Trekking",
+      "description": "Venture out on thrilling off-road Jeep Safaris and guided mountain trekking trails to scenic hilltops and hidden viewpoints.",
+      "image": "/images/exp-nature-trails.jpg",
+      "iconKey": "trails"
+    }
+  ],
+  "gallery": [
+    {
+      "id": "twilight-aerial",
+      "src": "/images/gallery-twilight.jpg",
+      "alt": "Twilight aerial view of The Mist glamps and Eagle Eye Nest villas in Kerala",
+      "caption": "Dusk over the tea terraces"
+    },
+    {
+      "id": "terrace-morning",
+      "src": "/images/gallery-terrace-woman.jpg",
+      "alt": "Spacious balcony overlooking Kerala mountains and tea valleys",
+      "caption": "Spacious balconies above the valley"
+    },
+    {
+      "id": "floating-breakfast",
+      "src": "/images/gallery-floating-breakfast.jpg",
+      "alt": "Breakfast in the private pool overlooking misty mountains",
+      "caption": "Mornings with breakfast & mist"
+    },
+    {
+      "id": "pavilion-dining",
+      "src": "/images/gallery-pavilion-dining.jpg",
+      "alt": "Open-air thatched mountain pavilion overlooking green hills",
+      "caption": "Open-air mountain dining"
+    },
+    {
+      "id": "hero-panorama",
+      "src": "/images/hero-aerial.jpg",
+      "alt": "Aerial panorama of The Mist Mountain Retreat in Vagamon, Idukki, Kerala",
+      "caption": "Balinese-inspired stays in Kerala"
+    },
+    {
+      "id": "infinity-retreat",
+      "src": "/images/pool-infinity-view.jpg",
+      "alt": "Private pool overlooking misty Kerala hills",
+      "caption": "Eagle Eye Nest with Pool"
+    }
+  ],
+  "reservations": [
+    {
+      "id": "RES-2026-101",
+      "guestName": "Arjun & Meera Nair",
+      "mobile": "+91 98470 11223",
+      "stayName": "Eagle Eye Nest with Pool",
+      "checkIn": "2026-12-19",
+      "checkOut": "2026-12-21",
+      "guests": "2 Adults",
+      "notes": "Anniversary stay — requested candlelit private dining.",
+      "status": "confirmed",
+      "estimatedTotal": 54000,
+      "createdAt": "2026-12-14T09:15:00.000Z"
+    },
+    {
+      "id": "RES-2026-102",
+      "guestName": "Rohan Kulkarni",
+      "mobile": "+91 98201 44556",
+      "stayName": "Eagle Eye Nest",
+      "checkIn": "2026-12-22",
+      "checkOut": "2026-12-24",
+      "guests": "2 Adults",
+      "notes": "Interested in early morning Jeep Safari.",
+      "status": "pending",
+      "estimatedTotal": 44000,
+      "createdAt": "2026-12-15T04:10:00.000Z"
+    },
+    {
+      "id": "RES-2026-103",
+      "guestName": "Divya & Karthik Menon",
+      "mobile": "+91 97455 77889",
+      "stayName": "Luxury Glamps",
+      "checkIn": "2026-12-15",
+      "checkOut": "2026-12-17",
+      "guests": "2 Adults",
+      "notes": "Checked in at 2:30 PM, complimentary breakfast included.",
+      "status": "checked_in",
+      "estimatedTotal": 31000,
+      "createdAt": "2026-12-12T11:30:00.000Z"
+    }
+  ]
+}

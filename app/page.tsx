@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Header } from '../components/Header';
 import { HeroSection } from '../components/HeroSection';
 import { WelcomeSection } from '../components/WelcomeSection';
@@ -16,9 +16,19 @@ import {
   LightboxModal,
   SearchModal,
 } from '../components/Modals';
-import { type ExperienceItem } from '../lib/resort-data';
+import {
+  STAYS,
+  EXPERIENCES,
+  GALLERY_ITEMS,
+  RESORT_PHONES,
+  RESORT_DESTINATIONS,
+  type ExperienceItem,
+} from '../lib/resort-data';
+import type { ResortStore } from '../lib/store';
 
 export default function HomePage() {
+  const [store, setStore] = useState<ResortStore | null>(null);
+
   const [checkIn, setCheckIn] = useState('');
   const [checkOut, setCheckOut] = useState('');
   const [guests, setGuests] = useState('2 Adults');
@@ -29,6 +39,20 @@ export default function HomePage() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeExperience, setActiveExperience] = useState<ExperienceItem | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    fetch('/api/resort', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: ResortStore | null) => {
+        if (data) setStore(data);
+      })
+      .catch(() => {});
+  }, []);
+
+  const stays = store?.stays ?? STAYS;
+  const experiences = store?.experiences ?? EXPERIENCES;
+  const gallery = store?.gallery ?? GALLERY_ITEMS;
+  const settings = store?.settings;
 
   const minDate = useMemo(() => {
     const now = new Date();
@@ -64,19 +88,41 @@ export default function HomePage() {
         onGuestsChange={setGuests}
         onCheckAvailability={() => openBooking()}
         onWatchClick={() => setWatchOpen(true)}
+        eyebrow={settings?.heroEyebrow}
+        titleLine1={settings?.heroTitleLine1}
+        titleLine2={settings?.heroTitleLine2}
+        subtitle={settings?.heroSubtitle}
       />
 
-      <WelcomeSection />
+      <WelcomeSection
+        microLabel={settings?.welcomeMicroLabel}
+        title={settings?.welcomeTitle}
+        copy={settings?.welcomeCopy}
+      />
 
-      <StaysSection onSelectStay={(stayName) => openBooking(stayName)} />
+      <StaysSection stays={stays} onSelectStay={(stayName) => openBooking(stayName)} />
 
-      <ExperiencesSection onSelectExperience={(exp) => setActiveExperience(exp)} />
+      <ExperiencesSection
+        experiences={experiences}
+        onSelectExperience={(exp) => setActiveExperience(exp)}
+      />
 
-      <PoolFeatureSection onDiscoverPool={() => openBooking('Eagle Eye Nest with Pool')} />
+      <PoolFeatureSection
+        onDiscoverPool={() => openBooking(stays[2]?.name || 'Eagle Eye Nest with Pool')}
+      />
 
-      <GallerySection onOpenLightbox={(idx) => setLightboxIndex(idx)} />
+      <GallerySection items={gallery} onOpenLightbox={(idx) => setLightboxIndex(idx)} />
 
-      <PlanEscapeSection onBookNow={(stayName) => openBooking(stayName)} />
+      <PlanEscapeSection
+        stays={stays}
+        primaryPhone={settings?.primaryPhone ?? RESORT_PHONES.primary}
+        primaryPhoneDisplay={settings?.primaryPhoneDisplay ?? RESORT_PHONES.primaryDisplay}
+        secondaryPhone={settings?.secondaryPhone ?? RESORT_PHONES.secondary}
+        secondaryPhoneDisplay={settings?.secondaryPhoneDisplay ?? RESORT_PHONES.secondaryDisplay}
+        locationText={settings?.locationText}
+        destinations={settings?.destinations ?? RESORT_DESTINATIONS}
+        onBookNow={(stayName) => openBooking(stayName)}
+      />
 
       <BookingModal
         open={bookingOpen}
@@ -90,6 +136,8 @@ export default function HomePage() {
         onCheckInChange={handleCheckInChange}
         onCheckOutChange={setCheckOut}
         onGuestsChange={setGuests}
+        stays={stays}
+        primaryPhone={settings?.primaryPhone ?? RESORT_PHONES.primary}
       />
 
       <ExperienceModal
@@ -109,6 +157,7 @@ export default function HomePage() {
 
       <LightboxModal
         index={lightboxIndex}
+        items={gallery}
         onClose={() => setLightboxIndex(null)}
         onChangeIndex={(next) => setLightboxIndex(next)}
       />

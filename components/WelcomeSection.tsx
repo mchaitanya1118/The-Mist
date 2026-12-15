@@ -30,20 +30,25 @@ const FEATURES = [
   },
 ];
 
-export function WelcomeSection() {
+interface WelcomeSectionProps {
+  microLabel?: string;
+  title?: string;
+  copy?: string;
+}
+
+export function WelcomeSection({
+  microLabel = 'WELCOME TO THE MIST',
+  title = 'THE MIST',
+  copy = 'Experience a one-of-a-kind stay surrounded by lush tea gardens in Kerala’s hills, with spacious balconies offering breathtaking mountain and valley views. Featuring Balinese-inspired cottages, Jacuzzi glamps, and private pool villas for a serene, rejuvenating getaway.',
+}: WelcomeSectionProps) {
   return (
     <section className="welcome paper-texture" id="about">
       <div className="welcome__inner">
         <div className="welcome__copy">
-          <p className="micro-label">WELCOME TO THE MIST</p>
-          <h2 className="welcome__title">THE MIST</h2>
+          <p className="micro-label">{microLabel}</p>
+          <h2 className="welcome__title">{title}</h2>
           <GoldBrushDivider className="welcome__divider" />
-          <p className="welcome__text">
-            Experience a one-of-a-kind stay surrounded by lush tea gardens in Kerala’s hills, with
-            spacious balconies offering breathtaking mountain and valley views. Featuring
-            Balinese-inspired cottages, Jacuzzi glamps, and private pool villas for a serene,
-            rejuvenating getaway.
-          </p>
+          <p className="welcome__text">{copy}</p>
         </div>
 
         <div className="welcome__features">
